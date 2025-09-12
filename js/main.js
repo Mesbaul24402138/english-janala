@@ -1,0 +1,75 @@
+const btnloader=()=>{
+
+  fetch("https://openapi.programming-hero.com/api/levels/all")
+  .then(res=>res.json())
+  .then(data=>{
+    eachbtn(data.data)
+  }
+  )
+}
+
+
+const itemLoader=(id)=>{
+fetch(`https://openapi.programming-hero.com/api/level/${id}`)
+.then(res=>res.json())
+.then(data=>{
+  console.log(data.data);
+  
+  display(data.data)
+})
+}
+
+let display=(items)=>{
+let itemContainer=document.getElementById("item-container")
+itemContainer.innerHTML=""
+
+items.forEach(item=>{
+let div2=document.createElement("div")
+div2.innerHTML=`    <div class="bg-white text-center p-5 rounded-lg space-y-3">
+        <h1 class="mt-3 font-bold text-xl">${item.word}</h1>
+         <p>meaning/pronunciation</p>
+        <p>${item.meaning} /${item.pronunciation}</p>
+       
+    </div>`
+itemContainer.append(div2)
+})
+
+
+}
+
+const eachbtn=(elements)=>{
+  let btnContainer=document.getElementById("btn-container")
+  btnContainer.innerHTML=""
+
+
+  elements.forEach(element=>{
+    let div=document.createElement("div")
+    div.innerHTML=`<button onclick="itemLoader(${element.level_no})" class="btn btn-primary btn-outline">
+     Lesson-${element.level_no}
+     </button>`
+
+
+    btnContainer.append(div)
+
+  })
+
+}
+btnloader()
+
+
+
+// id
+// : 
+// 72
+// level
+// : 
+// 1
+// meaning
+// : 
+// "বড়"
+// pronunciation
+// : 
+// "বিগ"
+// word
+// : 
+// "Big"
