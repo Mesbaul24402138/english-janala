@@ -8,13 +8,23 @@ const btnloader=()=>{
   )
 }
 
+let  ad_remove_active=()=>{
+let Classremove=document.querySelectorAll(".removeClass")
 
+
+Classremove.forEach(everybtn=>everybtn.classList.remove("actv"))
+
+}
 const itemLoader=(id)=>{
 fetch(`https://openapi.programming-hero.com/api/level/${id}`)
 .then(res=>res.json())
 .then(data=>{
-  console.log(data.data);
   
+  ad_remove_active()
+
+let activebtn=document.getElementById(`eachbutton-${id}`)
+activebtn.classList.add("actv")
+ 
   display(data.data)
 })
 }
@@ -52,7 +62,7 @@ const eachbtn=(elements)=>{
 
   elements.forEach(element=>{
     let div=document.createElement("div")
-    div.innerHTML=`<button onclick="itemLoader(${element.level_no})" class="btn btn-primary btn-outline">
+    div.innerHTML=`<button id="eachbutton-${element.level_no}" onclick="itemLoader(${element.level_no})" class="btn btn-primary btn-outline removeClass">
      Lesson-${element.level_no}
      </button>`
 
