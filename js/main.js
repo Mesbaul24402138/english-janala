@@ -23,10 +23,18 @@ let display=(items)=>{
 let itemContainer=document.getElementById("item-container")
 itemContainer.innerHTML=""
 
+
+if(items.length==0){
+  itemContainer.innerHTML=`<div class="mx-auto col-span-3 mt-10 text-center">
+        <h1 class="text-xl font-bold">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</h1> 
+        <p class="mt-4 text-lg font-medium text-green-600">নেক্সট Lesson এ যান</p>
+  </div>`
+  
+}
 items.forEach(item=>{
 let div2=document.createElement("div")
-div2.innerHTML=`    <div class="bg-white text-center p-5 rounded-lg space-y-3">
-        <h1 class="mt-3 font-bold text-xl">${item.word}</h1>
+div2.innerHTML=`    <div class="bg-white text-center  p-5 rounded-lg space-y-3">
+        <h1 class="mt-3 font-bold text-xl ">${item.word}</h1>
          <p>meaning/pronunciation</p>
         <p>${item.meaning} /${item.pronunciation}</p>
        
